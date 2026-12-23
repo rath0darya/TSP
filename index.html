@@ -3,65 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102b46">
-  <meta name="description" content="Village Telecom Survey — a bilingual community survey about mobile network access and service quality.">
-  <title>Village Telecom Survey</title>
+  <meta name="theme-color" content="#071522">
+  <meta name="description" content="A bilingual village telecom survey for understanding mobile connectivity and service quality.">
+  <title>Village Telecom Survey | Connectivity Intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to survey</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
   <header class="topbar">
     <a class="brand" href="#" aria-label="Village Telecom Survey home">
-      <span class="brand-mark" aria-hidden="true">V</span>
-      <span><strong>Village Telecom</strong><small>COMMUNITY SURVEY</small></span>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" role="img"><path d="M20 5 34 30H6L20 5Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 15v15M13 30l7-10 7 10M11 20a13 13 0 0 1 18 0M7 15a19 19 0 0 1 26 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      <span class="brand-copy"><strong>VILLAGE<span> / </span>TELECOM</strong><small>CONNECTIVITY INTELLIGENCE</small></span>
     </a>
+    <nav class="top-nav" aria-label="Main navigation"><a href="#survey" data-i18n="navSurvey">Survey</a><a href="#dashboard" data-i18n="navDashboard">Dashboard</a><a href="#about" data-i18n="navAbout">About</a></nav>
     <div class="top-actions">
       <span class="privacy-chip"><span class="pulse"></span><span data-i18n="privateLabel">Your entries stay on this device</span></span>
       <button class="lang-switch" id="languageToggle" type="button" aria-label="Switch language">తెలుగు</button>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="eyebrow" data-i18n="eyebrow">COMMUNITY CONNECTIVITY PROJECT</p>
+        <div class="mission-kicker"><span class="kicker-line"></span><span data-i18n="eyebrow">COMMUNITY CONNECTIVITY PROJECT</span><span class="mission-code">VTS / 01</span></div>
         <h1 data-i18n="heroTitle">A better signal starts with <em>your voice.</em></h1>
         <p class="hero-sub" data-i18n="heroText">Share your household’s mobile network experience. Your feedback helps build a clearer picture of connectivity in the village.</p>
+        <div class="hero-cta"><a class="hero-button" href="#survey"><span data-i18n="startSurvey">Start survey</span><span aria-hidden="true">↘</span></a><span class="hero-caption" data-i18n="heroCaption">FIELD DATA · COMMUNITY POWERED</span></div>
         <div class="hero-points">
           <span><b>01</b><span data-i18n="pointOne">No account needed</span></span>
           <span><b>02</b><span data-i18n="pointTwo">English & Telugu</span></span>
           <span><b>03</b><span data-i18n="pointThree">About 3 minutes</span></span>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="signal-card">
-          <div class="signal-top"><span class="signal-dot"></span><span>NETWORK STATUS</span><span class="signal-live">LOCAL</span></div>
-          <div class="signal-bars"><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="signal-caption">CONNECTIVITY<br><strong>MATTERS.</strong></div>
-          <div class="signal-wave"></div>
-        </div>
-        <span class="floating-tag tag-a">4G / 5G</span><span class="floating-tag tag-b">VOICE + DATA</span>
+      <div class="hero-visual" aria-label="Abstract satellite connectivity illustration">
+        <div class="visual-label label-top"><span class="live-dot"></span> SIGNAL INTELLIGENCE <span>LIVE VIEW</span></div>
+        <div class="earth-orbit orbit-a"></div><div class="earth-orbit orbit-b"></div><div class="earth-orbit orbit-c"></div>
+        <svg class="satellite-art" viewBox="0 0 360 280" role="img" aria-label="Satellite sending connectivity signals to Earth">
+          <defs><linearGradient id="panel" x1="0" x2="1"><stop stop-color="#1c9d9c"/><stop offset="1" stop-color="#78e4d0"/></linearGradient><radialGradient id="planet"><stop stop-color="#1c6674"/><stop offset="1" stop-color="#0a273a"/></radialGradient></defs>
+          <circle cx="180" cy="176" r="91" fill="url(#planet)" stroke="#49c9b8" stroke-opacity=".5"/>
+          <path d="M96 154c44 16 90 17 166-3M100 184c53-11 105-8 160 10M128 112c-8 37-8 83 8 127M224 94c-13 42-14 99 3 160" fill="none" stroke="#62d7c7" stroke-opacity=".35" stroke-width="1.2"/>
+          <path d="m160 75 29-19 18 20-29 20z" fill="#d6f6ee" stroke="#7ce0cf"/><path d="m164 77-51-16-9 35 53 13zM207 78l49-16 9 35-50 13z" fill="url(#panel)" stroke="#8be6d5"/>
+          <path d="m187 92 8 26-17 5-8-26z" fill="#d9e8eb"/><path d="m180 122-15 24m15-24 16 24" stroke="#a5f4e3" stroke-width="2" stroke-linecap="round"/>
+          <path d="M177 124Q104 144 88 207M193 124q70 21 82 83" fill="none" stroke="#5de0c8" stroke-width="1.5" stroke-dasharray="4 7"/>
+          <circle cx="88" cy="207" r="4" fill="#8af2dd"/><circle cx="275" cy="207" r="4" fill="#8af2dd"/>
+          <path d="M88 207l-8 15m8-15 12 5M275 207l-9 14m9-14 12 5" stroke="#8af2dd" stroke-width="1.2"/>
+          <circle cx="180" cy="176" r="105" fill="none" stroke="#54cdbc" stroke-opacity=".25" stroke-dasharray="2 7"/>
+        </svg>
+        <div class="visual-readout readout-left"><small>NETWORK</small><strong>4G / 5G</strong><span>FIELD SIGNAL</span></div>
+        <div class="visual-readout readout-right"><small>MISSION</small><strong>CONNECT</strong><span>EVERY HOUSEHOLD</span></div>
+        <div class="visual-coordinates">17° 02' N &nbsp; 78° 12' E <span>·</span> INDIA</div>
       </div>
+      <div class="hero-bottomline"><span>VILLAGE TELECOM SURVEY</span><span>OBSERVE <i>·</i> REPORT <i>·</i> IMPROVE</span></div>
     </section>
 
     <section class="notice" role="note">
       <span class="notice-icon">i</span>
       <p><strong data-i18n="prototypeTitle">Important: browser-only survey</strong><br><span data-i18n="prototypeText">This site is hosted on GitHub Pages. Entries are stored only in this browser on this device; they are not sent to a central server or visible to an administrator. Clearing browser data will remove them.</span></p>
+      <span class="notice-code">DATA / LOCAL</span>
     </section>
 
     <section class="content-grid">
-      <div class="form-panel">
+      <div class="form-panel" id="survey">
         <div class="section-heading">
-          <div><p class="eyebrow" data-i18n="surveyEyebrow">THE VILLAGE PULSE</p><h2 data-i18n="surveyTitle">Household survey</h2></div>
-          <span class="step-pill"><span data-i18n="stepLabel">STEP</span> 1 <span class="step-divider">/</span> 2</span>
+          <div><p class="eyebrow" data-i18n="surveyEyebrow">THE VILLAGE PULSE</p><h2 data-i18n="surveyTitle">Household survey</h2><p class="section-intro" data-i18n="surveyIntro">A few details help map the everyday network experience.</p></div>
+          <span class="step-pill"><span data-i18n="stepLabel">STEP</span> <b>01</b> <span class="step-divider">/</span> 02</span>
         </div>
         <form id="surveyForm">
           <div class="form-section">
-            <h3><span class="section-number">01</span><span data-i18n="householdTitle">Household details</span></h3>
+            <h3><span class="section-number">01</span><span data-i18n="householdTitle">Household details</span><span class="section-rule"></span></h3>
             <div class="field-grid">
               <label class="field"><span data-i18n="villageLabel">Village name *</span><input name="village" required maxlength="100" autocomplete="address-level2" placeholder="Enter village name"></label>
               <label class="field"><span data-i18n="mandalLabel">Mandal / town</span><input name="mandal" maxlength="100" placeholder="Enter mandal or town"></label>
@@ -70,39 +86,38 @@
             </div>
             <p class="field-hint" data-i18n="privacyHint">Please do not enter Aadhaar numbers, phone numbers, or other sensitive identifiers.</p>
           </div>
-
           <div class="form-section members-section">
-            <div class="member-heading"><h3><span class="section-number">02</span><span data-i18n="membersTitle">Family members & connections</span></h3><button class="text-button" type="button" id="addMember">＋ <span data-i18n="addMember">Add member</span></button></div>
+            <div class="member-heading"><h3><span class="section-number">02</span><span data-i18n="membersTitle">Family members & connections</span><span class="section-rule"></span></h3><button class="text-button" type="button" id="addMember">＋ <span data-i18n="addMember">Add member</span></button></div>
             <div id="members"></div>
           </div>
           <div class="form-footer">
             <label class="consent"><input type="checkbox" id="consent" required><span data-i18n="consentText">I agree to save this survey on this device for local review.</span></label>
-            <button class="primary-button" type="submit"><span data-i18n="submitSurvey">Save survey on this device</span><span aria-hidden="true">→</span></button>
+            <button class="primary-button" type="submit"><span data-i18n="submitSurvey">Save survey on this device</span><span aria-hidden="true">↗</span></button>
           </div>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
 
       <aside class="side-column">
-        <div class="stats-panel">
-          <div class="side-title"><div><p class="eyebrow" data-i18n="localSnapshot">LOCAL SNAPSHOT</p><h2 data-i18n="dashboardTitle">Your dashboard</h2></div><span class="local-tag">THIS DEVICE</span></div>
-          <div class="stat-main"><strong id="surveyCount">0</strong><span data-i18n="savedSurveys">surveys saved here</span></div>
+        <div class="stats-panel" id="dashboard">
+          <div class="side-title"><div><p class="eyebrow" data-i18n="localSnapshot">LOCAL SNAPSHOT</p><h2 data-i18n="dashboardTitle">Your dashboard</h2></div><span class="local-tag"><span class="live-dot"></span> <span data-i18n="thisDevice">THIS DEVICE</span></span></div>
+          <div class="stat-main"><strong id="surveyCount">0</strong><span data-i18n="savedSurveys">surveys saved here</span><span class="stat-watermark">01</span></div>
           <div class="stat-row"><span data-i18n="peopleRecorded">People recorded</span><strong id="peopleCount">0</strong></div>
           <div class="stat-row"><span data-i18n="connectionsRecorded">Connections recorded</span><strong id="connectionCount">0</strong></div>
-          <div class="operator-title" data-i18n="operatorMix">Operator mix</div>
+          <div class="operator-title"><span data-i18n="operatorMix">Operator mix</span><span class="micro-label">LOCAL ANALYTICS</span></div>
           <div id="operatorBars" class="operator-bars"><p class="empty-state" data-i18n="noData">No local entries yet. Complete the survey to see your summary.</p></div>
           <button class="outline-button" id="exportCsv" type="button"><span>↓</span><span data-i18n="exportCsv">Export this device’s data (CSV)</span></button>
           <button class="clear-button" id="clearData" type="button" data-i18n="clearData">Clear local data</button>
         </div>
-        <div class="trust-card"><div class="trust-icon">⌁</div><h3 data-i18n="whyTitle">Why this survey?</h3><p data-i18n="whyText">Real experiences help identify weak coverage, dropped calls, slow data and areas that need better connectivity.</p><div class="trust-rule"></div><p class="trust-foot" data-i18n="whyFoot">One household can report multiple members and multiple SIM connections.</p></div>
+        <div class="trust-card" id="about"><div class="trust-icon">⌁</div><p class="eyebrow" data-i18n="aboutEyebrow">WHY IT MATTERS</p><h3 data-i18n="whyTitle">Why this survey?</h3><p data-i18n="whyText">Real experiences help identify weak coverage, dropped calls, slow data and areas that need better connectivity.</p><div class="trust-rule"></div><p class="trust-foot" data-i18n="whyFoot">One household can report multiple members and multiple SIM connections.</p></div>
       </aside>
     </section>
   </main>
-  <footer><span>VILLAGE TELECOM SURVEY</span><span data-i18n="footerText">Community connectivity • English / తెలుగు</span><a href="README.md">About this project</a></footer>
+  <footer><div class="footer-brand"><span class="footer-mark">V</span><span><b>VILLAGE TELECOM SURVEY</b><small>COMMUNITY CONNECTIVITY INITIATIVE</small></span></div><span data-i18n="footerText">Community connectivity • English / తెలుగు</span><a href="README.md" data-i18n="aboutProject">About this project ↗</a><span class="footer-end">INDEPENDENT COMMUNITY PROJECT</span></footer>
 
   <template id="memberTemplate">
     <article class="member-card">
-      <div class="member-card-head"><span class="member-index">MEMBER 01</span><button type="button" class="remove-member" aria-label="Remove member">×</button></div>
+      <div class="member-card-head"><span class="member-index">MEMBER 01</span><span class="member-status" data-i18n="memberStatus">HOUSEHOLD NODE</span><button type="button" class="remove-member" aria-label="Remove member">×</button></div>
       <div class="field-grid member-fields">
         <label class="field"><span data-i18n="memberName">Member name / initials *</span><input class="member-name" required maxlength="60" placeholder="Name or initials"></label>
         <label class="field"><span data-i18n="ageGroup">Age group</span><select class="member-age"><option value="">Select</option><option>Under 18</option><option>18–25</option><option>26–40</option><option>41–60</option><option>Above 60</option></select></label>
