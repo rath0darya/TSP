@@ -99,6 +99,15 @@
       </div>
 
       <aside class="side-column">
+        <div class="stats-panel community-panel" id="communityDashboard">
+          <div class="side-title"><div><p class="eyebrow" data-i18n="publicSnapshot">PUBLIC SNAPSHOT</p><h2 data-i18n="communityTitle">Village statistics</h2></div><span class="local-tag"><span class="live-dot"></span> <span data-i18n="publicData">PUBLIC DATA</span></span></div>
+          <div class="stat-main"><strong id="publicSurveyCount">—</strong><span data-i18n="communitySurveys">community surveys</span><span class="stat-watermark">∞</span></div>
+          <div class="stat-row"><span data-i18n="communityPeople">People recorded</span><strong id="publicPeopleCount">—</strong></div>
+          <div class="stat-row"><span data-i18n="communityConnections">Prepaid connections</span><strong id="publicConnectionCount">—</strong></div>
+          <div class="operator-title"><span data-i18n="communityOperatorMix">Community operator mix</span><span class="micro-label">AGGREGATED</span></div>
+          <div id="publicOperatorBars" class="operator-bars"><p class="empty-state" data-i18n="loadingStats">Loading public statistics…</p></div>
+          <p class="field-hint community-updated" id="statsUpdated" data-i18n="statsUpdateNote">Public totals are aggregated; individual submissions are not displayed.</p>
+        </div>
         <div class="stats-panel" id="dashboard">
           <div class="side-title"><div><p class="eyebrow" data-i18n="localSnapshot">LOCAL SNAPSHOT</p><h2 data-i18n="dashboardTitle">Your dashboard</h2></div><span class="local-tag"><span class="live-dot"></span> <span data-i18n="thisDevice">THIS DEVICE</span></span></div>
           <div class="stat-main"><strong id="surveyCount">0</strong><span data-i18n="savedSurveys">surveys saved here</span><span class="stat-watermark">01</span></div>
