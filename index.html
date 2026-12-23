@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <meta name="description" content="Village Telecom Survey — a bilingual community survey about mobile network access and service quality.">
+  <title>Village Telecom Survey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Village Telecom Survey home">
+      <span class="brand-mark" aria-hidden="true">V</span>
+      <span><strong>Village Telecom</strong><small>COMMUNITY SURVEY</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="privacy-chip"><span class="pulse"></span><span data-i18n="privateLabel">Your entries stay on this device</span></span>
+      <button class="lang-switch" id="languageToggle" type="button" aria-label="Switch language">తెలుగు</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">COMMUNITY CONNECTIVITY PROJECT</p>
+        <h1 data-i18n="heroTitle">A better signal starts with <em>your voice.</em></h1>
+        <p class="hero-sub" data-i18n="heroText">Share your household’s mobile network experience. Your feedback helps build a clearer picture of connectivity in the village.</p>
+        <div class="hero-points">
+          <span><b>01</b><span data-i18n="pointOne">No account needed</span></span>
+          <span><b>02</b><span data-i18n="pointTwo">English & Telugu</span></span>
+          <span><b>03</b><span data-i18n="pointThree">About 3 minutes</span></span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="signal-card">
+          <div class="signal-top"><span class="signal-dot"></span><span>NETWORK STATUS</span><span class="signal-live">LOCAL</span></div>
+          <div class="signal-bars"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="signal-caption">CONNECTIVITY<br><strong>MATTERS.</strong></div>
+          <div class="signal-wave"></div>
+        </div>
+        <span class="floating-tag tag-a">4G / 5G</span><span class="floating-tag tag-b">VOICE + DATA</span>
+      </div>
+    </section>
+
+    <section class="notice" role="note">
+      <span class="notice-icon">i</span>
+      <p><strong data-i18n="prototypeTitle">Important: browser-only survey</strong><br><span data-i18n="prototypeText">This site is hosted on GitHub Pages. Entries are stored only in this browser on this device; they are not sent to a central server or visible to an administrator. Clearing browser data will remove them.</span></p>
+    </section>
+
+    <section class="content-grid">
+      <div class="form-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow" data-i18n="surveyEyebrow">THE VILLAGE PULSE</p><h2 data-i18n="surveyTitle">Household survey</h2></div>
+          <span class="step-pill"><span data-i18n="stepLabel">STEP</span> 1 <span class="step-divider">/</span> 2</span>
+        </div>
+        <form id="surveyForm">
+          <div class="form-section">
+            <h3><span class="section-number">01</span><span data-i18n="householdTitle">Household details</span></h3>
+            <div class="field-grid">
+              <label class="field"><span data-i18n="villageLabel">Village name *</span><input name="village" required maxlength="100" autocomplete="address-level2" placeholder="Enter village name"></label>
+              <label class="field"><span data-i18n="mandalLabel">Mandal / town</span><input name="mandal" maxlength="100" placeholder="Enter mandal or town"></label>
+              <label class="field"><span data-i18n="districtLabel">District *</span><input name="district" required maxlength="100" value="Nirmal"></label>
+              <label class="field"><span data-i18n="householdLabel">Household reference (optional)</span><input name="household" maxlength="40" placeholder="e.g. Street 2 / House 14"></label>
+            </div>
+            <p class="field-hint" data-i18n="privacyHint">Please do not enter Aadhaar numbers, phone numbers, or other sensitive identifiers.</p>
+          </div>
+
+          <div class="form-section members-section">
+            <div class="member-heading"><h3><span class="section-number">02</span><span data-i18n="membersTitle">Family members & connections</span></h3><button class="text-button" type="button" id="addMember">＋ <span data-i18n="addMember">Add member</span></button></div>
+            <div id="members"></div>
+          </div>
+          <div class="form-footer">
+            <label class="consent"><input type="checkbox" id="consent" required><span data-i18n="consentText">I agree to save this survey on this device for local review.</span></label>
+            <button class="primary-button" type="submit"><span data-i18n="submitSurvey">Save survey on this device</span><span aria-hidden="true">→</span></button>
+          </div>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="side-column">
+        <div class="stats-panel">
+          <div class="side-title"><div><p class="eyebrow" data-i18n="localSnapshot">LOCAL SNAPSHOT</p><h2 data-i18n="dashboardTitle">Your dashboard</h2></div><span class="local-tag">THIS DEVICE</span></div>
+          <div class="stat-main"><strong id="surveyCount">0</strong><span data-i18n="savedSurveys">surveys saved here</span></div>
+          <div class="stat-row"><span data-i18n="peopleRecorded">People recorded</span><strong id="peopleCount">0</strong></div>
+          <div class="stat-row"><span data-i18n="connectionsRecorded">Connections recorded</span><strong id="connectionCount">0</strong></div>
+          <div class="operator-title" data-i18n="operatorMix">Operator mix</div>
+          <div id="operatorBars" class="operator-bars"><p class="empty-state" data-i18n="noData">No local entries yet. Complete the survey to see your summary.</p></div>
+          <button class="outline-button" id="exportCsv" type="button"><span>↓</span><span data-i18n="exportCsv">Export this device’s data (CSV)</span></button>
+          <button class="clear-button" id="clearData" type="button" data-i18n="clearData">Clear local data</button>
+        </div>
+        <div class="trust-card"><div class="trust-icon">⌁</div><h3 data-i18n="whyTitle">Why this survey?</h3><p data-i18n="whyText">Real experiences help identify weak coverage, dropped calls, slow data and areas that need better connectivity.</p><div class="trust-rule"></div><p class="trust-foot" data-i18n="whyFoot">One household can report multiple members and multiple SIM connections.</p></div>
+      </aside>
+    </section>
+  </main>
+  <footer><span>VILLAGE TELECOM SURVEY</span><span data-i18n="footerText">Community connectivity • English / తెలుగు</span><a href="README.md">About this project</a></footer>
+
+  <template id="memberTemplate">
+    <article class="member-card">
+      <div class="member-card-head"><span class="member-index">MEMBER 01</span><button type="button" class="remove-member" aria-label="Remove member">×</button></div>
+      <div class="field-grid member-fields">
+        <label class="field"><span data-i18n="memberName">Member name / initials *</span><input class="member-name" required maxlength="60" placeholder="Name or initials"></label>
+        <label class="field"><span data-i18n="ageGroup">Age group</span><select class="member-age"><option value="">Select</option><option>Under 18</option><option>18–25</option><option>26–40</option><option>41–60</option><option>Above 60</option></select></label>
+      </div>
+      <div class="connections-wrap"><div class="connection-heading"><span data-i18n="simConnections">SIM connections</span><button type="button" class="add-connection">＋ <span data-i18n="addSim">Add SIM</span></button></div><div class="connections"></div></div>
+    </article>
+  </template>
+  <template id="connectionTemplate">
+    <div class="connection-card">
+      <div class="connection-top"><span data-i18n="connectionLabel">CONNECTION</span><button type="button" class="remove-connection" aria-label="Remove connection">Remove</button></div>
+      <div class="field-grid">
+        <label class="field"><span data-i18n="operator">Operator *</span><select class="operator" required><option value="">Choose operator</option><option>Jio</option><option>Airtel</option><option>Vi</option><option>BSNL</option><option>Other</option></select></label>
+        <label class="field"><span data-i18n="planType">Plan type</span><select class="plan"><option value="">Select</option><option>Prepaid</option><option>Postpaid</option></select></label>
+        <label class="field"><span data-i18n="technology">Network technology</span><select class="technology"><option value="">Select</option><option>2G</option><option>3G</option><option>4G</option><option>5G</option><option>Not sure</option></select></label>
+        <label class="field"><span data-i18n="signalQuality">Signal strength</span><select class="signal"><option value="">Select</option><option>Excellent</option><option>Good</option><option>Average</option><option>Poor</option><option>No signal</option></select></label>
+        <label class="field"><span data-i18n="internetExperience">Internet experience</span><select class="internet"><option value="">Select</option><option>Very good</option><option>Good</option><option>Average</option><option>Slow</option><option>No internet</option></select></label>
+        <label class="field"><span data-i18n="callQuality">Call quality</span><select class="calls"><option value="">Select</option><option>Clear</option><option>Sometimes drops</option><option>Frequent drops</option><option>Unable to call</option></select></label>
+      </div>
+      <label class="field issue-field"><span data-i18n="problems">Problems noticed</span><select class="problem"><option value="">None / not specified</option><option>Weak indoor signal</option><option>Weak outdoor signal</option><option>Call drops</option><option>Slow internet</option><option>No 4G / 5G coverage</option><option>Network unavailable</option><option>Other</option></select></label>
+      <label class="field issue-field"><span data-i18n="comments">Additional comments (optional)</span><textarea class="comments" rows="2" maxlength="300" placeholder="Describe the issue, if any"></textarea></label>
+    </div>
+  </template>
+</body>
+</html>
