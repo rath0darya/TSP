@@ -24,7 +24,9 @@ After enabling Pages, the site will be available at:
 - Household details and multiple family members.
 - Multiple SIM connections for each family member.
 - Jio, Airtel, Vi, BSNL and Other operators.
-- Prepaid/postpaid, network technology, signal, internet, call quality and problem fields.
+- **Prepaid SIM connections only** (no postpaid option or postpaid data field).
+- Network technology, signal strength, internet experience, call quality and problem fields.
+- Responsive layouts for Android phones, tablets, laptops and desktop screens.
 - Local dashboard showing counts and operator mix.
 - CSV export of entries stored in the current browser.
 
