@@ -114,7 +114,7 @@
     event.preventDefault();if(!event.currentTarget.reportValidity())return;
     const survey=collectForm();if(!survey.members.length||survey.members.some(m=>!m.name||!m.connections.length||m.connections.some(c=>!c.operator))){$("#formStatus").textContent=language==="te"?"ప్రతి సభ్యుడికి పేరు మరియు ఆపరేటర్ ఎంచుకున్న కనీసం ఒక సిమ్ అవసరం.":"Each member needs a name and at least one connection with an operator selected.";return;}
     const payload={...survey,submissionId:"web-"+Date.now()};
-    const body="<!-- VTS_SURVEY_START -->\\n"+JSON.stringify(payload,null,2)+"\\n<!-- VTS_SURVEY_END -->";
+    const body="<!-- VTS_SURVEY_START -->\n"+JSON.stringify(payload,null,2)+"\n<!-- VTS_SURVEY_END -->";
     const title="VTS Survey submission — "+survey.village+" — "+new Date().toISOString().slice(0,10);
     const url="https://github.com/rath0darya/TSP/issues/new?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body);
     $("#formStatus").textContent=language==="te"?"GitHub తెరుచుకుంటోంది. లాగిన్ చేసి Issue సృష్టించండి.":"Opening GitHub. Sign in and create the issue to complete submission.";
