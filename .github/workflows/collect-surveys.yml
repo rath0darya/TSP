@@ -1,0 +1,85 @@
+name: Collect community surveys
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: community-survey-writer
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: contains(github.event.issue.body, '<!-- VTS_SURVEY_START -->')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate, store and aggregate survey
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const body = issue.body || "";
+            const start = "<!-- VTS_SURVEY_START -->";
+            const end = "<!-- VTS_SURVEY_END -->";
+            const a = body.indexOf(start), b = body.indexOf(end);
+            if (a < 0 || b <= a) throw new Error("Survey payload markers missing");
+            const survey = JSON.parse(body.slice(a + start.length, b).trim());
+            if (!survey.village || !survey.district || !Array.isArray(survey.members) || !survey.members.length) throw new Error("Missing required survey fields");
+            for (const member of survey.members) {
+              if (!member.name || !Array.isArray(member.connections) || !member.connections.length) throw new Error("Invalid member data");
+              for (const c of member.connections) if (!["Jio","Airtel","Vi","BSNL","Other"].includes(c.operator)) throw new Error("Invalid operator");
+            }
+            survey.submissionId = "issue-" + issue.number;
+            survey.githubIssue = issue.html_url;
+            survey.createdAt = survey.createdAt || new Date().toISOString();
+
+            const owner = context.repo.owner, repo = context.repo.repo;
+            const dataPath = "data/community/field-research/village-connectivity/household-survey/archive/records/community-surveys.json";
+            const csvPath = "data/community/field-research/village-connectivity/household-survey/archive/records/community-surveys.csv";
+            const statsPath = "data/stats.json";
+            async function getFile(path) {
+              try {
+                const r = await github.rest.repos.getContent({owner,repo,path});
+                return {text:Buffer.from(r.data.content,"base64").toString("utf8"),sha:r.data.sha};
+              } catch (e) { if (e.status === 404) return {text:null,sha:null}; throw e; }
+            }
+            async function putFile(path, text, sha, message) {
+              await github.rest.repos.createOrUpdateFileContents({owner,repo,path,message,content:Buffer.from(text).toString("base64"),...(sha?{sha}:{})});
+            }
+            const dataFile = await getFile(dataPath);
+            const records = dataFile.text ? JSON.parse(dataFile.text) : {schemaVersion:1,updatedAt:null,totalSurveys:0,surveys:[]};
+            if (records.surveys.some(x => x.submissionId === survey.submissionId)) {
+              core.info("Duplicate issue; no second record was added.");
+            } else {
+              records.surveys.push(survey);
+              records.totalSurveys = records.surveys.length;
+              records.updatedAt = new Date().toISOString();
+              await putFile(dataPath,JSON.stringify(records,null,2)+"\n",dataFile.sha,"Add community survey #"+issue.number);
+
+              const csvFile = await getFile(csvPath);
+              const headers = ["createdAt","village","mandal","district","household","memberName","ageGroup","operator","technology","signal","internet","calls","problem","comments","submissionId"];
+              let lines = csvFile.text || headers.join(",")+"\n";
+              if (!lines.split(/\r?\n/,1)[0].includes("submissionId")) lines = lines.trimEnd()+",submissionId\n";
+              const quote = v => '"'+String(v??"").replace(/"/g,'""')+'"';
+              for (const m of survey.members) for (const c of m.connections) {
+                const row = {createdAt:survey.createdAt,village:survey.village,mandal:survey.mandal,district:survey.district,household:survey.household,memberName:m.name,ageGroup:m.age,operator:c.operator,technology:c.technology,signal:c.signal,internet:c.internet,calls:c.calls,problem:c.problem,comments:c.comments,submissionId:survey.submissionId};
+                lines += headers.map(k=>quote(row[k])).join(",")+"\n";
+              }
+              await putFile(csvPath,lines,csvFile.sha,"Append community survey CSV #"+issue.number);
+
+              const statsFile = await getFile(statsPath);
+              const stats = statsFile.text ? JSON.parse(statsFile.text) : {schemaVersion:1,updatedAt:null,surveys:0,people:0,connections:0,operatorCounts:{}};
+              stats.surveys = records.surveys.length;
+              stats.people = records.surveys.reduce((n,s)=>n+(s.members||[]).length,0);
+              stats.connections = records.surveys.reduce((n,s)=>n+(s.members||[]).reduce((m,p)=>m+(p.connections||[]).length,0),0);
+              stats.operatorCounts = {Jio:0,Airtel:0,Vi:0,BSNL:0,Other:0};
+              for (const s of records.surveys) for (const m of s.members||[]) for (const c of m.connections||[]) if (Object.hasOwn(stats.operatorCounts,c.operator)) stats.operatorCounts[c.operator]++;
+              stats.updatedAt = new Date().toISOString();
+              await putFile(statsPath,JSON.stringify(stats,null,2)+"\n",statsFile.sha,"Refresh public survey statistics");
+            }
+            await github.rest.issues.createComment({owner,repo,issue_number:issue.number,body:"Survey accepted and processed by GitHub Actions. The public aggregate dashboard will refresh after GitHub Pages deploys."});
+            await github.rest.issues.update({owner,repo,issue_number:issue.number,state:"closed",state_reason:"completed"});
