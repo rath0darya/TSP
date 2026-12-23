@@ -23,7 +23,7 @@
     </a>
     <nav class="top-nav" aria-label="Main navigation"><a href="#survey" data-i18n="navSurvey">Survey</a><a href="#dashboard" data-i18n="navDashboard">Dashboard</a><a href="#about" data-i18n="navAbout">About</a></nav>
     <div class="top-actions">
-      <span class="privacy-chip"><span class="pulse"></span><span data-i18n="privateLabel">Your entries stay on this device</span></span>
+      <span class="privacy-chip"><span class="pulse"></span><span data-i18n="privateLabel">GitHub sign-in required to submit</span></span>
       <button class="lang-switch" id="languageToggle" type="button" aria-label="Switch language">తెలుగు</button>
     </div>
   </header>
@@ -65,7 +65,7 @@
 
     <section class="notice" role="note">
       <span class="notice-icon">i</span>
-      <p><strong data-i18n="prototypeTitle">Important: browser-only survey</strong><br><span data-i18n="prototypeText">This site is hosted on GitHub Pages. Entries are stored only in this browser on this device; they are not sent to a central server or visible to an administrator. Clearing browser data will remove them.</span></p>
+      <p><strong data-i18n="prototypeTitle">Important: browser-only survey</strong><br><span data-i18n="prototypeText">Submitting opens GitHub. Sign in and create the survey intake issue; GitHub Actions then adds the record to the project JSON/CSV files and refreshes public totals. Individual issue submissions and repository data are publicly readable because this repository is public. Do not enter sensitive personal information.</span></p>
       <span class="notice-code">DATA / LOCAL</span>
     </section>
 
@@ -91,8 +91,8 @@
             <div id="members"></div>
           </div>
           <div class="form-footer">
-            <label class="consent"><input type="checkbox" id="consent" required><span data-i18n="consentText">I agree to save this survey on this device for local review.</span></label>
-            <button class="primary-button" type="submit"><span data-i18n="submitSurvey">Save survey on this device</span><span aria-hidden="true">↗</span></button>
+            <label class="consent"><input type="checkbox" id="consent" required><span data-i18n="consentText">I understand this submission is processed through GitHub and the submitted record will be publicly readable in this public repository.</span></label>
+            <button class="primary-button" type="submit"><span data-i18n="submitSurvey">Submit survey via GitHub</span><span aria-hidden="true">↗</span></button>
           </div>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
