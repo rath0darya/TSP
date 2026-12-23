@@ -30,6 +30,12 @@ After enabling Pages, the site will be available at:
 - Local dashboard showing counts and operator mix.
 - CSV export of entries stored in the current browser.
 
+## Public statistics and submission limitation
+
+The public dashboard reads aggregate-only figures from `data/stats.json`. It does not download or display household-level submissions. The JSON file is intended to contain totals and operator counts only.
+
+**Anonymous central submission is not enabled.** GitHub Pages is static hosting and cannot write a visitor's form response into this repository. The survey form below therefore continues to save responses only in that visitor's browser. The public statistics will remain at the published aggregate values until the aggregate JSON is updated by a trusted maintainer. No individual survey records are committed to this public repository.
+
 ## Important data and privacy limitation
 
 **This version does not collect or transmit survey responses to a central database.** Entries are saved in the browser's `localStorage` on the device where they are entered. They are not visible to the repository owner, other visitors, or a central administrator. Clearing browser data, using a different browser/device, or private browsing may remove or isolate the entries.
